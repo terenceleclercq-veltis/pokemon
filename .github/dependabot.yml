@@ -8,6 +8,8 @@ updates:
     ignore:
       - dependency-name: "@types/node" # suit la version de Node de la CI (web/.nvmrc)
         update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript" # typescript-eslint 8.x n'accepte que typescript < 6.1 : retirer quand il accepte la 7
+        update-types: ["version-update:semver-major"]
     groups:
       vitest: # vitest et ses plugins ont des peerDependencies exactes : toujours ensemble
         patterns: ["vitest", "@vitest/*"]
